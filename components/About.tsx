@@ -1,3 +1,6 @@
+import Image from "next/image"
+import portrait from "@/public/profile.jpg"
+
 const EXPERIENCE = [
   {
     period: "Oct 2025 – Present",
@@ -44,7 +47,15 @@ export default function About() {
   return (
     <section id="about" className="mx-auto max-w-6xl px-5 pt-32 sm:px-8">
       <div className="grid gap-x-16 gap-y-6 md:grid-cols-[1fr_2fr]">
-        <h2 className="text-3xl font-medium tracking-tight sm:text-4xl">About</h2>
+        <div>
+          <h2 className="text-3xl font-medium tracking-tight sm:text-4xl">About</h2>
+          <Image
+            src={portrait}
+            alt="Portrait of Muhammad Haris"
+            sizes="(min-width: 768px) 224px, 160px"
+            className="mt-6 aspect-[4/5] w-40 rounded-2xl object-cover object-[50%_20%] md:w-56"
+          />
+        </div>
         <div className="max-w-2xl space-y-4 text-lg leading-relaxed">
           <p>
             I have 3+ years of professional experience and 50+ web projects behind me: websites, dashboards, CRM

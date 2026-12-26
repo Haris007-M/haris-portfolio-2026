@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react"
 import Image from "next/image"
+import MoreSites from "@/components/MoreSites"
+import ProjectImage from "@/components/ProjectImage"
 import { MORE_WORK, SECTIONS, type Featured } from "@/lib/projects"
 
 function Stack({ projects }: { projects: Featured[] }) {
@@ -13,7 +15,7 @@ function Stack({ projects }: { projects: Featured[] }) {
             rel="noopener noreferrer"
             className="stack-card group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card"
           >
-            <div className="grid shrink-0 gap-x-10 gap-y-3 p-5 md:grid-cols-2 md:items-end md:p-7">
+            <div className="grid shrink-0 gap-x-10 gap-y-3 p-5 md:grid-cols-2 md:items-end md:px-7">
               <div>
                 <p className="flex items-center gap-3 text-sm text-muted">
                   {project.kind}
@@ -31,13 +33,10 @@ function Stack({ projects }: { projects: Featured[] }) {
               </div>
             </div>
             <div className="relative min-h-0 flex-1 bg-line">
-              <Image
-                src={project.image}
-                alt={project.alt}
-                fill
-                sizes="(min-width: 1152px) 1088px, 100vw"
-                className="object-cover"
-                style={{ objectPosition: `${project.focus ?? "50%"} 0%` }}
+              <ProjectImage
+                project={project}
+                desktopSizes="(min-width: 1152px) 1088px, 100vw"
+                phoneSizes="100vw"
               />
             </div>
           </a>
@@ -65,9 +64,9 @@ export default function Projects() {
       ))}
 
       <h3 className="mb-8 pt-24 text-2xl font-medium tracking-tight sm:text-3xl">More websites</h3>
-      <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-3">
+      <MoreSites total={MORE_WORK.length}>
         {MORE_WORK.map((project) => (
-          <li key={project.href} className="more-card">
+          <li key={project.href}>
             <a href={project.href} target="_blank" rel="noopener noreferrer" className="group block">
               <div className="relative aspect-[8/5] overflow-hidden rounded-xl border border-line bg-line">
                 <Image
@@ -85,7 +84,7 @@ export default function Projects() {
             </a>
           </li>
         ))}
-      </ul>
+      </MoreSites>
     </section>
   )
 }

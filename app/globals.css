@@ -34,12 +34,140 @@ body {
   outline-offset: 4px;
 }
 
+/* Keep the end of the page clear of the phone tab bar. */
+@media (max-width: 47.99rem) {
+  body {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* ---------- Hero reel ----------
+   Phones: a row of banners you swipe, tilting as they pass the centre.
+   768px and up: the same cards on the inside of a 3D curve that turns as
+   the page scrolls. All sizes on the curve are in em, so it scales as one. */
+.reel-track {
+  --w: min(70vw, 19rem);
+  display: flex;
+  gap: 0.625rem;
+  overflow-x: auto;
+  padding-inline: calc((100% - var(--w)) / 2);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.reel-track > li {
+  flex: none;
+  width: var(--w);
+  perspective: 900px;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.reel-card {
+  display: block;
+}
+
+.reel-image {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 1.5rem;
+  background: var(--color-line);
+}
+
+@media (min-width: 48rem) {
+  .reel {
+    /* Clip both ways: cards turning behind the viewer project thousands of
+       pixels down and would stretch the page. The padding leaves room for the
+       tall outer cards; the margins cancel it out. */
+    --room: 4em;
+    box-sizing: content-box;
+    height: 20em;
+    padding-block: var(--room);
+    margin-block: calc(5rem - var(--room)) calc(-1 * var(--room));
+    font-size: clamp(14px, 1.11vw, 20px);
+    perspective: 68.75em;
+    perspective-origin: 50% 13em;
+    overflow: clip;
+  }
+
+  .reel-track {
+    display: block;
+    position: relative;
+    left: 50%;
+    width: 0;
+    padding: 0;
+    overflow: visible;
+    transform-style: preserve-3d;
+    transform: translateZ(43.75em);
+  }
+
+  .reel-track > li {
+    position: absolute;
+    left: -12.5em;
+    width: 25em;
+    perspective: none;
+    transform: rotateY(calc(var(--slot) * -24.5deg)) translateZ(-60em);
+  }
+
+  .reel-image {
+    aspect-ratio: 4 / 3;
+    border-radius: 0.9em;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @media (max-width: 47.99rem) {
+      .reel-track > li {
+        view-timeline: --banner inline;
+      }
+
+      .reel-card {
+        animation: banner-turn 1s linear both;
+        animation-timeline: --banner;
+      }
+    }
+
+    @media (min-width: 48rem) {
+      .reel-track {
+        animation: reel-turn 1s linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 100svh;
+      }
+    }
+
+    @keyframes banner-turn {
+      from {
+        transform: rotateY(-22deg) scale(0.94);
+      }
+      50% {
+        transform: none;
+      }
+      to {
+        transform: rotateY(22deg) scale(0.94);
+      }
+    }
+
+    @keyframes reel-turn {
+      from {
+        transform: translateZ(43.75em) rotateY(0deg);
+      }
+      to {
+        transform: translateZ(43.75em) rotateY(24.5deg);
+      }
+    }
+  }
+}
+
 /* ---------- Stacked project cards ----------
    Position: sticky does the stacking. The tilt and scale are scroll-driven
    CSS, so there are no scroll listeners. Browsers without support, short
    screens and reduced-motion users get simpler versions. */
 .stack {
-  --card-h: min(72svh, 40rem);
+  /* Phones: leave room for the top bar and the tab bar. */
+  --card-h: min(100svh - 11.5rem, 31rem);
   --gap: 2rem;
   --peek: 0.75rem;
   display: grid;
@@ -49,6 +177,12 @@ body {
 .stack > li {
   height: var(--card-h);
   perspective: 1400px;
+}
+
+@media (min-width: 48rem) {
+  .stack {
+    --card-h: min(64svh, 35rem);
+  }
 }
 
 @media (min-height: 34rem) {
@@ -103,8 +237,7 @@ body {
   }
 }
 
-/* Skip rendering work for project previews that are far off screen. */
-.more-card {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 18rem;
+/* "More websites": six cards until the visitor presses "Show all". */
+.more-sites[data-open="false"] > li:nth-child(n + 7) {
+  display: none;
 }

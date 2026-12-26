@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Geist } from "next/font/google"
 import "./globals.css"
 
@@ -16,6 +16,8 @@ export const metadata: Metadata = {
     type: "website",
   },
 }
+
+export const viewport: Viewport = { viewportFit: "cover", themeColor: "#f7f7f6" }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
