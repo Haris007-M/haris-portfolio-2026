@@ -1,79 +1,110 @@
 @import "tailwindcss";
 
-:root {
-  --gold: #c8a97e;
-  --bg: #030303;
-}
-
-* {
-  box-sizing: border-box;
+@theme inline {
+  --color-paper: #f7f7f6;
+  --color-card: #ffffff;
+  --color-ink: #161615;
+  --color-muted: #62625e;
+  --color-line: #e1e1de;
+  --color-sun: #fdc00a; /* sampled from the portrait background */
+  --font-sans: var(--font-geist), system-ui, sans-serif;
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
-  background: var(--bg);
-  color: white;
-  font-family: 'DM Sans', sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
 }
 
-/* Custom cursor */
-* {
-  cursor: none !important;
-}
-
-.cursor {
-  position: fixed;
-  width: 8px;
-  height: 8px;
-  background: #c8a97e;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9999;
-  transform: translate(-50%, -50%);
-  transition: transform 0.1s ease, background 0.2s ease, width 0.3s ease, height 0.3s ease;
-  mix-blend-mode: difference;
-}
-
-.cursor-ring {
-  position: fixed;
-  width: 32px;
-  height: 32px;
-  border: 1px solid rgba(200,169,126,0.4);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9998;
-  transform: translate(-50%, -50%);
-  transition: all 0.15s ease;
-}
-
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 4px;
-}
-::-webkit-scrollbar-track {
-  background: #030303;
-}
-::-webkit-scrollbar-thumb {
-  background: #c8a97e30;
-  border-radius: 2px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #c8a97e60;
-}
-
-/* Selection */
 ::selection {
-  background: rgba(200, 169, 126, 0.15);
-  color: white;
+  background: var(--color-sun);
+  color: var(--color-ink);
 }
 
-/* Canvas containers should be pointer-event transparent on overlays */
-canvas {
-  display: block;
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 4px;
+}
+
+/* ---------- Stacked project cards ----------
+   Position: sticky does the stacking. The tilt and scale are scroll-driven
+   CSS, so there are no scroll listeners. Browsers without support, short
+   screens and reduced-motion users get simpler versions. */
+.stack {
+  --card-h: min(72svh, 40rem);
+  --gap: 2rem;
+  --peek: 0.75rem;
+  display: grid;
+  gap: var(--gap);
+}
+
+.stack > li {
+  height: var(--card-h);
+  perspective: 1400px;
+}
+
+@media (min-height: 34rem) {
+  .stack > li {
+    position: sticky;
+    top: calc(5rem + var(--i) * var(--peek));
+  }
+}
+
+@media (max-height: 33.99rem) {
+  .stack {
+    --card-h: 26rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 34rem) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .stack {
+      view-timeline: --stack block;
+    }
+
+    .stack-card {
+      --step: calc(100% / var(--n));
+      transform-origin: 50% 0;
+      /* 1s, not auto: the CSS minifier drops auto and the cards then snap.
+         The scroll timeline sets the real pace. */
+      animation:
+        card-arrive 1s linear backwards,
+        card-recede 1s linear forwards;
+      animation-timeline: --stack;
+      animation-range:
+        exit-crossing calc((var(--i) - 1) * var(--step))
+          exit-crossing calc(var(--i) * var(--step)),
+        exit-crossing calc(var(--i) * var(--step)) exit-crossing 100%;
+    }
+
+    .stack > li:first-child .stack-card {
+      animation-name: none, card-recede;
+    }
+
+    @keyframes card-arrive {
+      from {
+        rotate: x -16deg;
+      }
+    }
+
+    @keyframes card-recede {
+      to {
+        scale: calc(1 - (var(--n) - 1 - var(--i)) * 0.035);
+      }
+    }
+  }
+}
+
+/* Skip rendering work for project previews that are far off screen. */
+.more-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 18rem;
 }
