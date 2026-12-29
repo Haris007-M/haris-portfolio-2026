@@ -48,6 +48,16 @@ export const SECTIONS: Section[] = [
         alt: "soomoo Try the Look section with three models in a rotating lineup",
         is3D: true,
       },
+      {
+        title: "LuxeState",
+        kind: "Real estate website",
+        description: "Property site where a tower rises through the headline, with listings to search and filter.",
+        href: "https://3d-realstate-website.vercel.app/",
+        image: "/work/luxestate.jpg",
+        phone: "/work/phone/luxestate.jpg",
+        alt: "LuxeState home page with a tall apartment tower in front of the headline Build Your Future",
+        is3D: true,
+      },
     ],
   },
   {
@@ -187,4 +197,10 @@ export const MORE_WORK: { title: string; kind: string; href: string; image: stri
   { title: "Template 02", kind: "Website Template", href: "https://template-02-three.vercel.app/", image: "/work/more/template-02-three.jpg" },
   { title: "Auxion FX", kind: "Forex Platform", href: "https://auxion-fx.vercel.app/", image: "/work/more/auxion-fx.jpg" },
   { title: "New Template", kind: "Website Template", href: "https://newtemplate-pied.vercel.app/", image: "/work/more/newtemplate-pied.jpg" },
+  { title: "Signature Prime", kind: "Trading Platform", href: "https://signaturefxltd.vercel.app/", image: "/work/more/signaturefxltd.jpg" },
+  { title: "Iqra Markets", kind: "Trading Website", href: "https://iqra-markets.vercel.app/", image: "/work/more/iqra-markets.jpg" },
+  { title: "Globel MarketsFx", kind: "Forex Website", href: "https://globel-marketsfx-76.vercel.app/", image: "/work/more/globel-marketsfx-76.jpg" },
+  { title: "Fury Holding", kind: "Trading Website", href: "https://furyholding-uk.vercel.app/", image: "/work/more/furyholding-uk.jpg" },
+  { title: "Acanza", kind: "Website Template", href: "https://demo-website-acanza.vercel.app/", image: "/work/more/demo-website-acanza.jpg" },
+  { title: "Aurelin Markets", kind: "Trading Website", href: "https://copy-pipzomarket.vercel.app/", image: "/work/more/copy-pipzomarket.jpg" },
 ]
